@@ -4,13 +4,13 @@ import java.util.Comparator;
 
 /**
  * Tolerance-aware double comparator with Java Comparator integration.
- * 
+ * <p>
  * Compares floating-point numbers with tolerance (epsilon-based).
  * Each value v is treated as approximately equal to any value within [v - ε, v + ε].
- * 
+ * <p>
  * Implements Comparator for collections (sorting, TreeMap, TreeSet)
  * and provides static methods for geometric operations.
- * 
+ * <p>
  * Epsilon = 1e-10 (0.0000000001)
  */
 public final class ToleranceDoubleComparator implements Comparator<Double> {
@@ -18,7 +18,8 @@ public final class ToleranceDoubleComparator implements Comparator<Double> {
 
     public static final ToleranceDoubleComparator INSTANCE = new ToleranceDoubleComparator();
 
-    private ToleranceDoubleComparator() {}
+    private ToleranceDoubleComparator() {
+    }
 
     @Override
     public int compare(Double a, Double b) {

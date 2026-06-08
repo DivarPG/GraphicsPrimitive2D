@@ -25,7 +25,7 @@ public class MyPoint2D {
 
         int xComp = ToleranceDoubleComparator.INSTANCE.compare(p1._x, p2._x);
         if (xComp != 0) return xComp;
-        
+
         return ToleranceDoubleComparator.INSTANCE.compare(p1._y, p2._y);
     };
 
@@ -122,10 +122,10 @@ public class MyPoint2D {
         double angleRad = Math.toRadians(angleDegrees);
         double cos = Math.cos(angleRad);
         double sin = Math.sin(angleRad);
-        
+
         double newX = _x * cos - _y * sin;
         double newY = _x * sin + _y * cos;
-        
+
         return new MyPoint2D(newX, newY);
     }
 
@@ -133,7 +133,7 @@ public class MyPoint2D {
      * Returns new point rotated around pivot point by angle.
      * Rotation is counter-clockwise.
      *
-     * @param pivot center of rotation
+     * @param pivot        center of rotation
      * @param angleDegrees rotation angle in degrees (positive = counter-clockwise)
      * @return new MyPoint2D rotated around pivot
      * @throws IllegalArgumentException if pivot is null
@@ -162,7 +162,7 @@ public class MyPoint2D {
         }
 
         return ToleranceDoubleComparator.INSTANCE.equals(_x, other._x) &&
-               ToleranceDoubleComparator.INSTANCE.equals(_y, other._y);
+                ToleranceDoubleComparator.INSTANCE.equals(_y, other._y);
     }
 
     @Override
@@ -172,13 +172,13 @@ public class MyPoint2D {
 
         MyPoint2D other = (MyPoint2D) obj;
         return Double.doubleToLongBits(_x) == Double.doubleToLongBits(other._x) &&
-               Double.doubleToLongBits(_y) == Double.doubleToLongBits(other._y);
+                Double.doubleToLongBits(_y) == Double.doubleToLongBits(other._y);
     }
 
     @Override
     public int hashCode() {
         return Long.hashCode(Double.doubleToLongBits(_x)) ^
-               Long.hashCode(Double.doubleToLongBits(_y));
+                Long.hashCode(Double.doubleToLongBits(_y));
     }
 
     @Override

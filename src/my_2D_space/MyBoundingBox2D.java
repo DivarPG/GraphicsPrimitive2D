@@ -52,8 +52,8 @@ public class MyBoundingBox2D {
     public MyBoundingBox2D(double left, double top, double right, double bottom) {
         if (left >= right || bottom >= top) {
             throw new IllegalArgumentException(
-                String.format("Invalid bounding box: left=%.2f, right=%.2f, bottom=%.2f, top=%.2f",
-                    left, right, bottom, top)
+                    String.format("Invalid bounding box: left=%.2f, right=%.2f, bottom=%.2f, top=%.2f",
+                            left, right, bottom, top)
             );
         }
 
@@ -76,10 +76,10 @@ public class MyBoundingBox2D {
      */
     public MyBoundingBox2D(MyPoint2D leftTop, MyPoint2D rightBottom) {
         this(
-            leftTop != null ? leftTop.getX() : throwNPE("leftTop point"),
-            leftTop != null ? leftTop.getY() : throwNPE("leftTop point"),
-            rightBottom != null ? rightBottom.getX() : throwNPE("rightBottom point"),
-            rightBottom != null ? rightBottom.getY() : throwNPE("rightBottom point")
+                leftTop != null ? leftTop.getX() : throwNPE("leftTop point"),
+                leftTop != null ? leftTop.getY() : throwNPE("leftTop point"),
+                rightBottom != null ? rightBottom.getX() : throwNPE("rightBottom point"),
+                rightBottom != null ? rightBottom.getY() : throwNPE("rightBottom point")
         );
     }
 
@@ -94,10 +94,10 @@ public class MyBoundingBox2D {
      */
     public MyBoundingBox2D(MyPoint2D leftTop, double width, double height) {
         this(
-            leftTop != null ? leftTop.getX() : throwNPE("leftTop point"),
-            leftTop != null ? leftTop.getY() : throwNPE("leftTop point"),
-            leftTop != null ? leftTop.getX() + validatePositive(width, "width") : throwNPE("leftTop point"),
-            leftTop != null ? leftTop.getY() - validatePositive(height, "height") : throwNPE("leftTop point")
+                leftTop != null ? leftTop.getX() : throwNPE("leftTop point"),
+                leftTop != null ? leftTop.getY() : throwNPE("leftTop point"),
+                leftTop != null ? leftTop.getX() + validatePositive(width, "width") : throwNPE("leftTop point"),
+                leftTop != null ? leftTop.getY() - validatePositive(height, "height") : throwNPE("leftTop point")
         );
     }
 
@@ -111,9 +111,9 @@ public class MyBoundingBox2D {
      */
     public MyBoundingBox2D(MyPoint2D leftTop, MyDimension2D dimensions) {
         this(
-            leftTop,
-            dimensions != null ? dimensions.getWidth() : throwNPE("dimensions"),
-            dimensions != null ? dimensions.getHeight() : throwNPE("dimensions")
+                leftTop,
+                dimensions != null ? dimensions.getWidth() : throwNPE("dimensions"),
+                dimensions != null ? dimensions.getHeight() : throwNPE("dimensions")
         );
     }
 
@@ -275,10 +275,10 @@ public class MyBoundingBox2D {
         }
 
         return new MyBoundingBox2D(
-            _left + vector.getDx(),
-            _top + vector.getDy(),
-            _right + vector.getDx(),
-            _bottom + vector.getDy()
+                _left + vector.getDx(),
+                _top + vector.getDy(),
+                _right + vector.getDx(),
+                _bottom + vector.getDy()
         );
     }
 
@@ -293,7 +293,7 @@ public class MyBoundingBox2D {
      */
     public MyBoundingBox2D scaleFromCenter(double scaleX, double scaleY) {
         if (!ToleranceDoubleComparator.INSTANCE.isPositive(scaleX) ||
-            !ToleranceDoubleComparator.INSTANCE.isPositive(scaleY)) {
+                !ToleranceDoubleComparator.INSTANCE.isPositive(scaleY)) {
             throw new IllegalArgumentException("Scale factors must be positive");
         }
 
@@ -302,10 +302,10 @@ public class MyBoundingBox2D {
         double halfHeight = getHeight() / 2 * scaleY;
 
         return new MyBoundingBox2D(
-            center.getX() - halfWidth,
-            center.getY() + halfHeight,
-            center.getX() + halfWidth,
-            center.getY() - halfHeight
+                center.getX() - halfWidth,
+                center.getY() + halfHeight,
+                center.getX() + halfWidth,
+                center.getY() - halfHeight
         );
     }
 
@@ -323,10 +323,10 @@ public class MyBoundingBox2D {
         }
 
         return new MyBoundingBox2D(
-            _left - vector.getDx(),
-            _top + vector.getDy(),
-            _right + vector.getDx(),
-            _bottom - vector.getDy()
+                _left - vector.getDx(),
+                _top + vector.getDy(),
+                _right + vector.getDx(),
+                _bottom - vector.getDy()
         );
     }
 
@@ -367,8 +367,8 @@ public class MyBoundingBox2D {
             double distToTop = _top - y;
 
             double minDistToBoundary = Math.min(
-                Math.min(distToLeft, distToRight),
-                Math.min(distToBottom, distToTop)
+                    Math.min(distToLeft, distToRight),
+                    Math.min(distToBottom, distToTop)
             );
 
             return -minDistToBoundary; // Negative = inside
@@ -386,17 +386,17 @@ public class MyBoundingBox2D {
 
         MyBoundingBox2D other = (MyBoundingBox2D) obj;
         return Double.doubleToLongBits(_left) == Double.doubleToLongBits(other._left) &&
-               Double.doubleToLongBits(_right) == Double.doubleToLongBits(other._right) &&
-               Double.doubleToLongBits(_bottom) == Double.doubleToLongBits(other._bottom) &&
-               Double.doubleToLongBits(_top) == Double.doubleToLongBits(other._top);
+                Double.doubleToLongBits(_right) == Double.doubleToLongBits(other._right) &&
+                Double.doubleToLongBits(_bottom) == Double.doubleToLongBits(other._bottom) &&
+                Double.doubleToLongBits(_top) == Double.doubleToLongBits(other._top);
     }
 
     @Override
     public int hashCode() {
         return Long.hashCode(Double.doubleToLongBits(_left)) ^
-               Long.hashCode(Double.doubleToLongBits(_right)) ^
-               Long.hashCode(Double.doubleToLongBits(_bottom)) ^
-               Long.hashCode(Double.doubleToLongBits(_top));
+                Long.hashCode(Double.doubleToLongBits(_right)) ^
+                Long.hashCode(Double.doubleToLongBits(_bottom)) ^
+                Long.hashCode(Double.doubleToLongBits(_top));
     }
 
     @Override

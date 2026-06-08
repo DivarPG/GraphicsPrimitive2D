@@ -40,8 +40,13 @@ public class MyDimension2D {
         _height = height;
     }
 
-    public double getWidth() { return _width; }
-    public double getHeight() { return _height; }
+    public double getWidth() {
+        return _width;
+    }
+
+    public double getHeight() {
+        return _height;
+    }
 
     @Override
     public String toString() {

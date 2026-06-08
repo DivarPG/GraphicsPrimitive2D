@@ -8,7 +8,7 @@ import java.util.Comparator;
  * Immutable 2D vector in Cartesian coordinate system.
  * Thread-safe through immutability. All operations return new instances.
  * Uses my_util.ToleranceDoubleComparator for tolerance-aware equality checks.
- * 
+ * <p>
  * Vector = displacement from one point to another (dx, dy).
  * Unlike MyPoint2D (absolute position), MyVector2D represents direction and magnitude.
  */
@@ -29,7 +29,7 @@ public class MyVector2D {
 
         int dxComp = ToleranceDoubleComparator.INSTANCE.compare(v1._dx, v2._dx);
         if (dxComp != 0) return dxComp;
-        
+
         return ToleranceDoubleComparator.INSTANCE.compare(v1._dy, v2._dy);
     };
 
@@ -39,8 +39,13 @@ public class MyVector2D {
         _magnitude = calculateMagnitude();
     }
 
-    public double getDx() { return _dx; }
-    public double getDy() { return _dy; }
+    public double getDx() {
+        return _dx;
+    }
+
+    public double getDy() {
+        return _dy;
+    }
 
     /**
      * ✅ Returns magnitude (length) of vector: sqrt(dx² + dy²).
@@ -166,7 +171,7 @@ public class MyVector2D {
         if (other == null) throw new IllegalArgumentException("Cannot compare with null vector");
         // ✅ Проверяем: antiparallel (cross ≈ 0) И противоположно (dot < 0)
         return ToleranceDoubleComparator.INSTANCE.isZero(crossProduct(other)) &&
-               dotProduct(other) < 0;
+                dotProduct(other) < 0;
     }
 
     /**
@@ -182,11 +187,11 @@ public class MyVector2D {
         double angleRad = Math.toRadians(angleDegrees);
         double cos = Math.cos(angleRad);
         double sin = Math.sin(angleRad);
-        
+
         // Clockwise rotation: cos(θ)x + sin(θ)y, -sin(θ)x + cos(θ)y
         double newDx = _dx * cos + _dy * sin;
         double newDy = -_dx * sin + _dy * cos;
-        
+
         return new MyVector2D(newDx, newDy);
     }
 
@@ -203,11 +208,11 @@ public class MyVector2D {
         double angleRad = Math.toRadians(angleDegrees);
         double cos = Math.cos(angleRad);
         double sin = Math.sin(angleRad);
-        
+
         // Counter-clockwise rotation: cos(θ)x - sin(θ)y, sin(θ)x + cos(θ)y
         double newDx = _dx * cos - _dy * sin;
         double newDy = _dx * sin + _dy * cos;
-        
+
         return new MyVector2D(newDx, newDy);
     }
 
@@ -216,7 +221,7 @@ public class MyVector2D {
      */
     public boolean isZero() {
         return ToleranceDoubleComparator.INSTANCE.isZero(_dx) &&
-               ToleranceDoubleComparator.INSTANCE.isZero(_dy);
+                ToleranceDoubleComparator.INSTANCE.isZero(_dy);
     }
 
     /**
@@ -242,13 +247,13 @@ public class MyVector2D {
 
         MyVector2D other = (MyVector2D) obj;
         return Double.doubleToLongBits(_dx) == Double.doubleToLongBits(other._dx) &&
-               Double.doubleToLongBits(_dy) == Double.doubleToLongBits(other._dy);
+                Double.doubleToLongBits(_dy) == Double.doubleToLongBits(other._dy);
     }
 
     @Override
     public int hashCode() {
         return Long.hashCode(Double.doubleToLongBits(_dx)) ^
-               Long.hashCode(Double.doubleToLongBits(_dy));
+                Long.hashCode(Double.doubleToLongBits(_dy));
     }
 
     @Override
